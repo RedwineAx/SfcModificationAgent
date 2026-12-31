@@ -1,0 +1,2508 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="Rexroth" productName="ctrlX PLC Engineering" productVersion="ctrlX PLC 3.6.2" creationDateTime="2026-12-11T20:43:23.6946183" />
+  <contentHeader name="C84_ContactAreaRotationTest" version="1.58.0.0" modificationDateTime="2026-11-25T10:24:28.4392573" organization="Robert Bosch GmbH" author="EAT13 CPP klepf">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation>
+          <property name="Author" type="string">EAT13 CPP klepf</property>
+          <property name="Company" type="string">Robert Bosch GmbH</property>
+          <property name="LastChangeBy" type="string">KIC9BH  2026-11-25 10:24:25</property>
+          <property name="PreviousVersion" type="string">1.57.0.0</property>
+          <property name="Project" type="string">C84_ContactAreaRotationTest</property>
+          <property name="Released" type="boolean">true</property>
+          <property name="Title" type="string">C84_ContactAreaRotationTest</property>
+          <property name="Version" type="version">1.58.0.0</property>
+        </ProjectInformation>
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous>
+      <pou name="Station01CheckAngleHomePositionSubCfg" pouType="functionBlock">
+        <interface>
+          <inputVars>
+            <variable name="My">
+              <type>
+                <derived name="REFERENCE TO Station01CheckAngleCfg" />
+              </type>
+            </variable>
+          </inputVars>
+          <addData>
+            <data name="http://www.3s-software.com/plcopenxml/pouinheritance" handleUnknown="implementation">
+              <Inheritance>
+                <Extends>CS3SeqConNextGen.AbstractHomePositionSubSFC</Extends>
+                <Implements>CS3Interfaces.ISubSFC</Implements>
+              </Inheritance>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+              <Attributes>
+                <Attribute Name="allocation_plus_fb" Value="20000" />
+                <Attribute Name="do_checks_for_implicit_code" Value="" />
+                <Attribute Name="symbol" Value="none" />
+              </Attributes>
+            </data>
+          </addData>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> ------------- CS3 AUTO-GENERATED AREA BEGIN  (DO NOT CHANGE CODE INSIDE THIS AREA!) -------------
+ UUID:{369a01d2-2335-4106-920b-bd8aeb9c8514}</xhtml>
+          </documentation>
+        </interface>
+        <actions>
+          <action name="_aInit_active">
+            <body>
+              <ST>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">IF(CheckReferencesAndInterfacesOk())
+THEN
+  _retVal:=_et.OK;
+END_IF</xhtml>
+              </ST>
+            </body>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/sfc_embedded" handleUnknown="implementation">
+                <SFCEmbedded value="true" />
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>b7a8349c-fb07-486e-9fb6-bb46464fed3c</ObjectId>
+              </data>
+            </addData>
+          </action>
+          <action name="_aJmpWaitForStart_active">
+            <body>
+              <ST>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">IF SFCStart
+THEN
+	_state := CS3Interfaces.eStatesObject.STATE_RUN;
+  _retVal := _et.RUNNING;
+  ClearProcessData();
+END_IF</xhtml>
+              </ST>
+            </body>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/sfc_embedded" handleUnknown="implementation">
+                <SFCEmbedded value="true" />
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>ba909c32-83e4-4714-a7da-a5bb3546689b</ObjectId>
+              </data>
+            </addData>
+          </action>
+          <action name="_aInsertHomePosSteps_active">
+            <body>
+              <ST>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </ST>
+            </body>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/sfc_embedded" handleUnknown="implementation">
+                <SFCEmbedded value="true" />
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>4fb0dfb2-1c98-4fbe-891f-c0d96fcfaf2a</ObjectId>
+              </data>
+            </addData>
+          </action>
+          <action name="_aCheck_NoType_active">
+            <body>
+              <ST>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">// check no type
+IF My.CurrentType &lt;&gt; ''
+THEN
+  _retVal:=_et.OK;
+END_IF</xhtml>
+              </ST>
+            </body>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/sfc_embedded" handleUnknown="implementation">
+                <SFCEmbedded value="true" />
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>b00cfe59-5692-43d8-ad46-7b3ef923b0c3</ObjectId>
+              </data>
+            </addData>
+          </action>
+          <action name="_aMsg_NoType_active">
+            <body>
+              <ST>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">// Used Variables in dialog
+//
+
+/// ------------- CS3 AUTO-GENERATED MESSAGE CALL BEGIN -------------
+/// MESSAGE UUID:{55635792-7547-4a1d-b851-383b5124b819}
+
+_msg.MsgName             :='NOTYPE';                                    // Message name 
+_msg.ClassFltText        :='';											// optional error details. This text are not internationalized.
+_msg.MsgPrio             :=150;											// Priority of this message
+_msg.Category            :=CS3Interfaces.eMsgCategory.ERROR;            // Category of this message
+_msg.rBtnIdx             REF=_msgBtnIdx;								// The reference to the variable (DINT) should get the pressed button information.
+_msg.ShowBtn             :=CS3Interfaces.SHOW_BTN_ALL;					// bit mask to select button which are selectable 
+_msg.EventID             :=0;											// optional: You can pass an event ID to the message handler
+_msg.DisplayIdx          :=CS3Interfaces.eShowOnDisplay.DISPLAY_ALL;	// DISPLAY_ALL = 0, DISPLAY_01 = 1, etc. 
+_msg.HideElements        :=CS3Interfaces.HIDE_ELEMENT_NONE;				// bit-coded for 32 Elements of Messages. TRUE of the idx Bit: hides the element.
+AddMsg(_msg);
+
+/// ------------- CS3 AUTO-GENERATED MESSAGE CALL END   -------------
+
+// Used default buttons
+IF _msgBtnIdx=CS3Interfaces.gMessage.PRESSED_BTN_OK
+THEN
+  _retVal:=_et.NOK;
+END_IF
+
+</xhtml>
+              </ST>
+            </body>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/sfc_embedded" handleUnknown="implementation">
+                <SFCEmbedded value="true" />
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>f15c7679-1612-4f4b-98b4-27291e674e7e</ObjectId>
+              </data>
+            </addData>
+          </action>
+          <action name="_aJI_UnlockDoor_active">
+            <body>
+              <ST>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">IF _iParent.SafetyZone.UnLockSingleDoor(THIS^,1,TRUE)
+THEN
+  _retVal:=_et.OK;
+END_IF</xhtml>
+              </ST>
+            </body>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/sfc_embedded" handleUnknown="implementation">
+                <SFCEmbedded value="true" />
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>00ea6e67-2e18-4d7f-a45a-7f196fde0ea3</ObjectId>
+              </data>
+            </addData>
+          </action>
+          <action name="_aSet_ManualMode_active">
+            <body>
+              <ST>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">_iParent.ModeProvider.AskForManualMode(THIS^);
+
+IF _iParent.Mode=CS3Interfaces.eModes.MANUAL_MODE
+THEN
+  _retVal:=_et.MANUAL_MODE;
+END_IF</xhtml>
+              </ST>
+            </body>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/sfc_embedded" handleUnknown="implementation">
+                <SFCEmbedded value="true" />
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>4c73cac8-8bef-40c0-84a0-bffdf24db097</ObjectId>
+              </data>
+            </addData>
+          </action>
+          <action name="_aCheckGripper_active">
+            <body>
+              <ST>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">IF My.Z000_M140Z.IsInHomePosition
+THEN
+  _retVal := _et.OK;
+END_IF
+</xhtml>
+              </ST>
+            </body>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/sfc_embedded" handleUnknown="implementation">
+                <SFCEmbedded value="true" />
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>3c6034df-2b1f-474d-af0f-9896374c8b42</ObjectId>
+              </data>
+            </addData>
+          </action>
+          <action name="_aM140ZInit_active">
+            <body>
+              <ST>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">My.Z000_M140Z.MoveBackward(THIS^);
+
+IF My.Z000_M140Z.IsStateOk 
+   AND My.NextStep
+THEN
+  _retVal := _et.OK_NSTEP;
+END_IF</xhtml>
+              </ST>
+            </body>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/sfc_embedded" handleUnknown="implementation">
+                <SFCEmbedded value="true" />
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>c5207faa-7b22-45c5-86c7-e2b58bdea588</ObjectId>
+              </data>
+            </addData>
+          </action>
+          <action name="_aM931ZInit_active">
+            <body>
+              <ST>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">My.M221_M931Z.MoveBackward(THIS^);
+
+IF My.M221_M931Z.IsStateOk 
+   AND My.NextStep
+THEN
+  _retVal := _et.OK_NSTEP;
+END_IF</xhtml>
+              </ST>
+            </body>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/sfc_embedded" handleUnknown="implementation">
+                <SFCEmbedded value="true" />
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>acdb2f0e-3506-4895-adb6-6be5e688d6bd</ObjectId>
+              </data>
+            </addData>
+          </action>
+          <action name="_aM930ZInit_active">
+            <body>
+              <ST>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">My.M220_M930Z.MoveBackward(THIS^);
+
+IF My.M220_M930Z.IsStateOk 
+   AND My.NextStep
+THEN
+  _retVal := _et.OK_NSTEP;
+END_IF</xhtml>
+              </ST>
+            </body>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/sfc_embedded" handleUnknown="implementation">
+                <SFCEmbedded value="true" />
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>c44feefe-b868-45b4-984e-adb59ba86676</ObjectId>
+              </data>
+            </addData>
+          </action>
+          <action name="_aAct_MOVE_MIDDLE_Action">
+            <body>
+              <ST>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">My.MoveVertical.MoveMiddle(THIS^);
+
+IF My.MoveVertical.IsStateOKFor(THIS^)
+THEN
+  My.MoveVertical.Stop();
+  _retVal := _et.OK;
+END_IF
+</xhtml>
+              </ST>
+            </body>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/sfc_embedded" handleUnknown="implementation">
+                <SFCEmbedded value="true" />
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>1c76d3aa-b316-4129-9cc8-4e7219df9dd2</ObjectId>
+              </data>
+            </addData>
+          </action>
+          <action name="_aServo01_Setup_Action">
+            <body>
+              <ST>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">My.Servo01.Setup(); </xhtml>
+              </ST>
+            </body>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/sfc_embedded" handleUnknown="implementation">
+                <SFCEmbedded value="true" />
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>e9e2fb76-43e9-43fb-b557-e0df4f10b0fa</ObjectId>
+              </data>
+            </addData>
+          </action>
+          <action name="_aServo01_Home_Action">
+            <body>
+              <ST>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">// ID_MOVEABSOLUTE
+My.Servo01.MoveAbsolute(THIS^, 0);
+
+IF My.Servo01.IsStateOk 
+THEN
+  _retVal := _et.OK;
+END_IF</xhtml>
+              </ST>
+            </body>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/sfc_embedded" handleUnknown="implementation">
+                <SFCEmbedded value="true" />
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>cee544b6-a2ee-47e2-8410-433c2af9956d</ObjectId>
+              </data>
+            </addData>
+          </action>
+          <action name="_aCheckGripper1_active">
+            <body>
+              <ST>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">IF My.Z000_M140Z.IsInHomePosition
+THEN
+  _retVal := _et.OK;
+END_IF
+</xhtml>
+              </ST>
+            </body>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/sfc_embedded" handleUnknown="implementation">
+                <SFCEmbedded value="true" />
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>dfcce80a-84b5-4464-a757-3d09c1ed6a9a</ObjectId>
+              </data>
+            </addData>
+          </action>
+          <action name="_aM140ZInit1_active">
+            <body>
+              <ST>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">My.Z000_M140Z.MoveBackward(THIS^);
+
+IF My.Z000_M140Z.IsStateOk 
+   AND My.NextStep
+THEN
+  _retVal := _et.OK_NSTEP;
+END_IF</xhtml>
+              </ST>
+            </body>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/sfc_embedded" handleUnknown="implementation">
+                <SFCEmbedded value="true" />
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>d60d2271-faf6-4b18-a3cd-9691e366c07f</ObjectId>
+              </data>
+            </addData>
+          </action>
+          <action name="_aCheckNoHomePosWPC_01_active">
+            <body>
+              <ST>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">IF My.IsWpcAtMs2Identifier &lt;&gt; ''
+OR NOT My.M210_M921Z.IsWpcInSeparator
+THEN
+  _retVal:=_et.OK;
+END_IF</xhtml>
+              </ST>
+            </body>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/sfc_embedded" handleUnknown="implementation">
+                <SFCEmbedded value="true" />
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>f569881d-b4e1-4a97-8156-5c0e47a2fc57</ObjectId>
+              </data>
+            </addData>
+          </action>
+          <action name="_aMsgNoHomePosWPC_01_active">
+            <body>
+              <ST>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">// Used Variables in dialog
+//
+
+/// ------------- CS3 AUTO-GENERATED MESSAGE CALL BEGIN -------------
+/// MESSAGE UUID:{3e5c8e7b-22ca-48ed-8257-a389b0b77ce8}
+
+_msg.MsgName             :='NoHomeWPC1';                                // Message name 
+_msg.ClassFltText        :='';											// optional error details. This text are not internationalized.
+_msg.MsgPrio             :=150;											// Priority of this message
+_msg.Category            :=CS3Interfaces.eMsgCategory.ERROR;            // Category of this message
+_msg.rBtnIdx             REF=_msgBtnIdx;								// The reference to the variable (DINT) should get the pressed button information.
+_msg.ShowBtn             :=CS3Interfaces.SHOW_BTN_ALL;					// bit mask to select button which are selectable 
+_msg.EventID             :=0;											// optional: You can pass an event ID to the message handler
+_msg.DisplayIdx          :=CS3Interfaces.eShowOnDisplay.DISPLAY_ALL;	// DISPLAY_ALL = 0, DISPLAY_01 = 1, etc. 
+_msg.HideElements        :=CS3Interfaces.HIDE_ELEMENT_NONE;				// bit-coded for 32 Elements of Messages. TRUE of the idx Bit: hides the element.
+AddMsg(_msg);
+
+/// ------------- CS3 AUTO-GENERATED MESSAGE CALL END   -------------
+
+// Used default buttons
+IF _msgBtnIdx=CS3Interfaces.gMessage.PRESSED_BTN_OK
+THEN
+  _retVal:=_et.NOK;
+END_IF</xhtml>
+              </ST>
+            </body>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/sfc_embedded" handleUnknown="implementation">
+                <SFCEmbedded value="true" />
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>4c9c5068-0b60-41d2-9d54-e5dfb2fbcd48</ObjectId>
+              </data>
+            </addData>
+          </action>
+          <action name="_aCheckHomePosition_active">
+            <body>
+              <ST>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">IF My.AreObjectsInHomePosition()
+  AND_THEN My.AreSubFunctionModulesInHomePosition()
+THEN
+  _retVal := _et.HOME_POS;
+ELSE  
+  _retVal := _et.NO_HOME_POS;
+END_IF
+</xhtml>
+              </ST>
+            </body>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/sfc_embedded" handleUnknown="implementation">
+                <SFCEmbedded value="true" />
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>0f3d3da8-453a-47fb-bcb7-f9c9b433395b</ObjectId>
+              </data>
+            </addData>
+          </action>
+          <action name="_aJmpSetResultOk_active">
+            <body>
+              <ST>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">_result := CS3Interfaces.eResults.RESULT_OK;</xhtml>
+              </ST>
+            </body>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/sfc_embedded" handleUnknown="implementation">
+                <SFCEmbedded value="true" />
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>3a1fed06-d591-4704-a36d-db942e5e7147</ObjectId>
+              </data>
+            </addData>
+          </action>
+          <action name="_aMsgShowDialog_active">
+            <body>
+              <ST>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">// Used Variables in dialog
+//
+
+/// ------------- CS3 AUTO-GENERATED MESSAGE CALL BEGIN -------------
+/// MESSAGE UUID:{f106e171-8377-47aa-9903-30fc5a4a6246}
+
+_msg.MsgName             :='HomePositionNoHomePosition';                // Message name 
+_msg.ClassFltText        :='';											// optional error details. This text are not internationalized.
+_msg.MsgPrio             :=150;											// Priority of this message
+_msg.Category            :=CS3Interfaces.eMsgCategory.ERROR;            // Category of this message
+_msg.rBtnIdx             REF=_msgBtnIdx;								// The reference to the variable (DINT) should get the pressed button information.
+_msg.ShowBtn             :=CS3Interfaces.SHOW_BTN_ALL;					// bit mask to select button which are selectable 
+_msg.EventID             :=0;											// optional: You can pass an event ID to the message handler
+_msg.DisplayIdx          :=CS3Interfaces.eShowOnDisplay.DISPLAY_ALL;	// DISPLAY_ALL = 0, DISPLAY_01 = 1, etc. 
+_msg.HideElements        :=CS3Interfaces.HIDE_ELEMENT_NONE;				// bit-coded for 32 Elements of Messages. TRUE of the idx Bit: hides the element.
+AddMsg(_msg);
+
+/// ------------- CS3 AUTO-GENERATED MESSAGE CALL END   -------------
+
+// User defined Buttons
+IF _msgBtnIdx=CS3Interfaces.gMessage.PRESSED_BTN01     // =&gt; 'Show home position overview'
+THEN
+  _retVal := _et.USERDEF1;     // Transition: _retVal = _et.USERDEF1
+  
+ELSIF _msgBtnIdx=CS3Interfaces.gMessage.PRESSED_BTN02     // =&gt; 'Show POU-Monitor'
+THEN
+  _retVal := _et.USERDEF2;     // Transition: _retVal = _et.USERDEF2
+  
+ELSIF My.AreObjectsInHomePosition()
+  AND_THEN My.AreSubFunctionModulesInHomePosition()
+THEN
+  _retVal := _et.JUMP1;
+END_IF</xhtml>
+              </ST>
+            </body>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/sfc_embedded" handleUnknown="implementation">
+                <SFCEmbedded value="true" />
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>3f4554ac-bd34-4b49-b145-62a23b3a878f</ObjectId>
+              </data>
+            </addData>
+          </action>
+          <action name="_aMsgShowDialog_entry">
+            <body>
+              <ST>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">// Set additional diagnostic information in POU-Monitor
+IF NOT(My.AreObjectsInHomePosition())
+THEN
+  _additionalDiagnosticInformation := 'Wait all objects in home position';
+ELSIF NOT(My.AreSubFunctionModulesInHomePosition())
+THEN
+  _additionalDiagnosticInformation := 'Wait all sub function modules in home position';
+ELSE
+  _additionalDiagnosticInformation := 'Wait for home position';
+END_IF
+</xhtml>
+              </ST>
+            </body>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/sfc_embedded" handleUnknown="implementation">
+                <SFCEmbedded value="true" />
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>fc0e1829-a895-4029-9416-58a4891f5114</ObjectId>
+              </data>
+            </addData>
+          </action>
+          <action name="_aOpenPouMonitor_active">
+            <body>
+              <ST>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">_iParent.HmiHandler.OpenVisPage(iCaller     := THIS^,
+                                modulePath  := 'Basic.Machine.System.PouMonitorInstance',
+                                visPageName := 'PouMonitor');
+
+IF _iParent.HmiHandler.IsStateOK
+THEN
+  _retVal := _et.OK;
+END_IF</xhtml>
+              </ST>
+            </body>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/sfc_embedded" handleUnknown="implementation">
+                <SFCEmbedded value="true" />
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>0643545e-2533-4a8b-8b68-a09361ae0d64</ObjectId>
+              </data>
+            </addData>
+          </action>
+          <action name="_aOpenHomePosInfo_active">
+            <body>
+              <ST>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">_iParent.HmiHandler.OpenVisPage(iCaller     := THIS^,
+                                modulePath  := 'Basic.Machine',
+                                visPageName := 'HomePosInfo');
+
+IF _iParent.HmiHandler.IsStateOK
+THEN
+  _retVal := _et.OK;
+END_IF</xhtml>
+              </ST>
+            </body>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/sfc_embedded" handleUnknown="implementation">
+                <SFCEmbedded value="true" />
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>9e79d949-a7ae-4ed8-9668-c18137df51b9</ObjectId>
+              </data>
+            </addData>
+          </action>
+          <action name="_aSequenceEnd_active">
+            <body>
+              <ST>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">IF IsStateRun
+THEN
+  _state := CS3Interfaces.eStatesObject.STATE_OK;
+END_IF
+
+IF NOT(SFCStart)
+THEN
+  _state := CS3Interfaces.eStatesObject.WAIT;
+  _retVal := _et.WAIT;
+END_IF</xhtml>
+              </ST>
+            </body>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/sfc_embedded" handleUnknown="implementation">
+                <SFCEmbedded value="true" />
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>0e4450f4-fb16-4d95-b5ec-142e7e7ccbe8</ObjectId>
+              </data>
+            </addData>
+          </action>
+          <action name="_aServo01_Home_entry">
+            <body>
+              <ST>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">my.Servo01.SetDynamics(velocity:=gParameters.Station01CheckAngle.Servo01.Servo01.Velocity,
+											acceleration:= gParameters.Station01CheckAngle.Servo01.Servo01.acceleration,
+											deceleration:= gParameters.Station01CheckAngle.Servo01.Servo01.deceleration,
+											jerk:= gParameters.Station01CheckAngle.Servo01.Servo01.jerk);</xhtml>
+              </ST>
+            </body>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/sfc_embedded" handleUnknown="implementation">
+                <SFCEmbedded value="true" />
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>32b8140d-4253-472b-9a62-40fe0c2f52a0</ObjectId>
+              </data>
+            </addData>
+          </action>
+          <action name="_aM141ZInit_active">
+            <body>
+              <ST>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">My.Z000_M141Z.MoveBackward(THIS^);
+
+IF My.Z000_M141Z.IsStateOk
+   AND My.NextStep
+THEN
+  _retVal := _et.OK_NSTEP;
+END_IF</xhtml>
+              </ST>
+            </body>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/sfc_embedded" handleUnknown="implementation">
+                <SFCEmbedded value="true" />
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>7643923e-1703-462d-b220-84b1707b4b61</ObjectId>
+              </data>
+            </addData>
+          </action>
+        </actions>
+        <body>
+          <SFC>
+            <step localId="0" initialStep="true" name="Init">
+              <position x="0" y="0" />
+              <connectionPointIn />
+              <connectionPointOut formalParameter="sfc" />
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">Init</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="6844a48e-46c2-4cc8-a185-a478f3b99cc0">TRUE</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                    <attribute guid="700a583f-b4d4-43e4-8c14-629c7cd3bec8">_aInit_active</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </step>
+            <inVariable localId="1">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>_retVal=_et.OK</expression>
+            </inVariable>
+            <transition localId="2">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" formalParameter="sfc" />
+              </connectionPointIn>
+              <condition>
+                <connectionPointIn>
+                  <connection refLocalId="1" />
+                </connectionPointIn>
+              </condition>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">_retVal=_et.OK</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                    <attribute guid="8294df19-5962-4dee-a874-1051dabb0e3e">0</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </transition>
+            <step localId="3" name="JmpWaitForStart">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="2" />
+              </connectionPointIn>
+              <connectionPointOut formalParameter="sfc" />
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">JmpWaitForStart</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="6844a48e-46c2-4cc8-a185-a478f3b99cc0">FALSE</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                    <attribute guid="700a583f-b4d4-43e4-8c14-629c7cd3bec8">_aJmpWaitForStart_active</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </step>
+            <inVariable localId="4">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>_retVal=_et.RUNNING</expression>
+            </inVariable>
+            <transition localId="5">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="3" formalParameter="sfc" />
+              </connectionPointIn>
+              <condition>
+                <connectionPointIn>
+                  <connection refLocalId="4" />
+                </connectionPointIn>
+              </condition>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">_retVal=_et.RUNNING</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                    <attribute guid="8294df19-5962-4dee-a874-1051dabb0e3e">0</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </transition>
+            <step localId="6" name="InsertHomePosSteps">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="5" />
+              </connectionPointIn>
+              <connectionPointOut formalParameter="sfc" />
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">InsertHomePosSteps</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="6844a48e-46c2-4cc8-a185-a478f3b99cc0">FALSE</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                    <attribute guid="700a583f-b4d4-43e4-8c14-629c7cd3bec8">_aInsertHomePosSteps_active</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </step>
+            <inVariable localId="7">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>TRUE</expression>
+            </inVariable>
+            <transition localId="8">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="6" formalParameter="sfc" />
+              </connectionPointIn>
+              <condition>
+                <connectionPointIn>
+                  <connection refLocalId="7" />
+                </connectionPointIn>
+              </condition>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">TRUE</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                    <attribute guid="8294df19-5962-4dee-a874-1051dabb0e3e">0</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </transition>
+            <step localId="9" name="JmpCheckHomePosition">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="8" />
+              </connectionPointIn>
+              <connectionPointOut formalParameter="sfc" />
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">JmpCheckHomePosition</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="6844a48e-46c2-4cc8-a185-a478f3b99cc0">FALSE</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </step>
+            <inVariable localId="10">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>TRUE</expression>
+            </inVariable>
+            <transition localId="11">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="9" formalParameter="sfc" />
+              </connectionPointIn>
+              <condition>
+                <connectionPointIn>
+                  <connection refLocalId="10" />
+                </connectionPointIn>
+              </condition>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">TRUE</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                    <attribute guid="8294df19-5962-4dee-a874-1051dabb0e3e">0</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </transition>
+            <step localId="12" name="Check_NoType">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="11" />
+              </connectionPointIn>
+              <connectionPointOut formalParameter="sfc" />
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">Check_NoType</attribute>
+                    <attribute guid="6844a48e-46c2-4cc8-a185-a478f3b99cc0">FALSE</attribute>
+                    <attribute guid="700a583f-b4d4-43e4-8c14-629c7cd3bec8">_aCheck_NoType_active</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </step>
+            <selectionDivergence localId="13">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="12" />
+              </connectionPointIn>
+              <connectionPointOut formalParameter="sfc" />
+              <connectionPointOut formalParameter="sfc" />
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="23bdaa98-72ec-41f7-817b-9dede5697086">FALSE</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </selectionDivergence>
+            <inVariable localId="14">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>_retVal=_et.OK</expression>
+            </inVariable>
+            <transition localId="15">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="13" formalParameter="sfc" />
+              </connectionPointIn>
+              <condition>
+                <connectionPointIn>
+                  <connection refLocalId="14" />
+                </connectionPointIn>
+              </condition>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">_retVal=_et.OK</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                    <attribute guid="8294df19-5962-4dee-a874-1051dabb0e3e">0</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </transition>
+            <inVariable localId="16">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>TRUE</expression>
+            </inVariable>
+            <transition localId="17">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="13" formalParameter="sfc" />
+              </connectionPointIn>
+              <condition>
+                <connectionPointIn>
+                  <connection refLocalId="16" />
+                </connectionPointIn>
+              </condition>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">TRUE</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                    <attribute guid="8294df19-5962-4dee-a874-1051dabb0e3e">0</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </transition>
+            <step localId="18" name="Msg_NoType">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="17" />
+              </connectionPointIn>
+              <connectionPointOut formalParameter="sfc" />
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">Msg_NoType</attribute>
+                    <attribute guid="7d894980-aeea-405c-a0f6-e2b26429c58f">Message</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="6844a48e-46c2-4cc8-a185-a478f3b99cc0">FALSE</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                    <attribute guid="700a583f-b4d4-43e4-8c14-629c7cd3bec8">_aMsg_NoType_active</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </step>
+            <selectionDivergence localId="19">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="18" />
+              </connectionPointIn>
+              <connectionPointOut formalParameter="sfc" />
+              <connectionPointOut formalParameter="sfc" />
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">Branch1</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="23bdaa98-72ec-41f7-817b-9dede5697086">FALSE</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </selectionDivergence>
+            <inVariable localId="20">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>_retVal=_et.NOK</expression>
+            </inVariable>
+            <transition localId="21">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="19" formalParameter="sfc" />
+              </connectionPointIn>
+              <condition>
+                <connectionPointIn>
+                  <connection refLocalId="20" />
+                </connectionPointIn>
+              </condition>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">_retVal=_et.NOK</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                    <attribute guid="8294df19-5962-4dee-a874-1051dabb0e3e">0</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </transition>
+            <inVariable localId="22">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>FALSE</expression>
+            </inVariable>
+            <transition localId="23">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="19" formalParameter="sfc" />
+              </connectionPointIn>
+              <condition>
+                <connectionPointIn>
+                  <connection refLocalId="22" />
+                </connectionPointIn>
+              </condition>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">FALSE</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                    <attribute guid="8294df19-5962-4dee-a874-1051dabb0e3e">0</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </transition>
+            <step localId="24" name="JI_UnlockDoor">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="23" />
+              </connectionPointIn>
+              <connectionPointOut formalParameter="sfc" />
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">JI_UnlockDoor</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="6844a48e-46c2-4cc8-a185-a478f3b99cc0">FALSE</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                    <attribute guid="700a583f-b4d4-43e4-8c14-629c7cd3bec8">_aJI_UnlockDoor_active</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </step>
+            <inVariable localId="25">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>_retVal=_et.OK</expression>
+            </inVariable>
+            <transition localId="26">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="24" formalParameter="sfc" />
+              </connectionPointIn>
+              <condition>
+                <connectionPointIn>
+                  <connection refLocalId="25" />
+                </connectionPointIn>
+              </condition>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">_retVal=_et.OK</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                    <attribute guid="8294df19-5962-4dee-a874-1051dabb0e3e">0</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </transition>
+            <selectionConvergence localId="27">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="21" formalParameter="sfc" />
+              </connectionPointIn>
+              <connectionPointIn>
+                <connection refLocalId="26" formalParameter="sfc" />
+              </connectionPointIn>
+              <connectionPointOut />
+            </selectionConvergence>
+            <step localId="28" name="JI_Set_ManualMode">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="27" />
+              </connectionPointIn>
+              <connectionPointOut formalParameter="sfc" />
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">JI_Set_ManualMode</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="6844a48e-46c2-4cc8-a185-a478f3b99cc0">FALSE</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </step>
+            <inVariable localId="29">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>TRUE</expression>
+            </inVariable>
+            <transition localId="30">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="28" formalParameter="sfc" />
+              </connectionPointIn>
+              <condition>
+                <connectionPointIn>
+                  <connection refLocalId="29" />
+                </connectionPointIn>
+              </condition>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">TRUE</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                    <attribute guid="8294df19-5962-4dee-a874-1051dabb0e3e">0</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </transition>
+            <step localId="31" name="Set_ManualMode">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="30" />
+              </connectionPointIn>
+              <connectionPointOut formalParameter="sfc" />
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">Set_ManualMode</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="6844a48e-46c2-4cc8-a185-a478f3b99cc0">FALSE</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                    <attribute guid="700a583f-b4d4-43e4-8c14-629c7cd3bec8">_aSet_ManualMode_active</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </step>
+            <inVariable localId="32">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>_retVal=_et.MANUAL_MODE</expression>
+            </inVariable>
+            <transition localId="33">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="31" formalParameter="sfc" />
+              </connectionPointIn>
+              <condition>
+                <connectionPointIn>
+                  <connection refLocalId="32" />
+                </connectionPointIn>
+              </condition>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">_retVal=_et.MANUAL_MODE</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                    <attribute guid="8294df19-5962-4dee-a874-1051dabb0e3e">0</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </transition>
+            <jumpStep localId="34" targetName="JmpCheckHomePosition">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="33" />
+              </connectionPointIn>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">JmpCheckHomePosition</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </jumpStep>
+            <selectionConvergence localId="35">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="15" formalParameter="sfc" />
+              </connectionPointIn>
+              <connectionPointIn>
+                <connection refLocalId="34" formalParameter="sfc" />
+              </connectionPointIn>
+              <connectionPointOut />
+            </selectionConvergence>
+            <step localId="36" name="CheckGripper">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="35" />
+              </connectionPointIn>
+              <connectionPointOut formalParameter="sfc" />
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">CheckGripper</attribute>
+                    <attribute guid="6844a48e-46c2-4cc8-a185-a478f3b99cc0">FALSE</attribute>
+                    <attribute guid="700a583f-b4d4-43e4-8c14-629c7cd3bec8">_aCheckGripper_active</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </step>
+            <selectionDivergence localId="37">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="36" />
+              </connectionPointIn>
+              <connectionPointOut formalParameter="sfc" />
+              <connectionPointOut formalParameter="sfc" />
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="23bdaa98-72ec-41f7-817b-9dede5697086">FALSE</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </selectionDivergence>
+            <inVariable localId="38">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>_retVal=_et.OK</expression>
+            </inVariable>
+            <transition localId="39">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="37" formalParameter="sfc" />
+              </connectionPointIn>
+              <condition>
+                <connectionPointIn>
+                  <connection refLocalId="38" />
+                </connectionPointIn>
+              </condition>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">_retVal=_et.OK</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                    <attribute guid="8294df19-5962-4dee-a874-1051dabb0e3e">0</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </transition>
+            <inVariable localId="40">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>TRUE</expression>
+            </inVariable>
+            <transition localId="41">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="37" formalParameter="sfc" />
+              </connectionPointIn>
+              <condition>
+                <connectionPointIn>
+                  <connection refLocalId="40" />
+                </connectionPointIn>
+              </condition>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">TRUE</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                    <attribute guid="8294df19-5962-4dee-a874-1051dabb0e3e">0</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </transition>
+            <step localId="42" name="M140ZInit">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="41" />
+              </connectionPointIn>
+              <connectionPointOut formalParameter="sfc" />
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">M140ZInit</attribute>
+                    <attribute guid="7d894980-aeea-405c-a0f6-e2b26429c58f">open gripper</attribute>
+                    <attribute guid="6844a48e-46c2-4cc8-a185-a478f3b99cc0">FALSE</attribute>
+                    <attribute guid="700a583f-b4d4-43e4-8c14-629c7cd3bec8">_aM140ZInit_active</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </step>
+            <inVariable localId="43">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>_retVal=_et.OK_NSTEP</expression>
+            </inVariable>
+            <transition localId="44">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="42" formalParameter="sfc" />
+              </connectionPointIn>
+              <condition>
+                <connectionPointIn>
+                  <connection refLocalId="43" />
+                </connectionPointIn>
+              </condition>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">_retVal=_et.OK_NSTEP</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                    <attribute guid="8294df19-5962-4dee-a874-1051dabb0e3e">0</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </transition>
+            <step localId="114" name="M141ZInit">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="44" />
+              </connectionPointIn>
+              <connectionPointOut formalParameter="sfc" />
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">M141ZInit</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="6844a48e-46c2-4cc8-a185-a478f3b99cc0">FALSE</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                    <attribute guid="700a583f-b4d4-43e4-8c14-629c7cd3bec8">_aM141ZInit_active</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </step>
+            <inVariable localId="115">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>_retVal=_et.OK_NSTEP</expression>
+            </inVariable>
+            <transition localId="116">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="114" formalParameter="sfc" />
+              </connectionPointIn>
+              <condition>
+                <connectionPointIn>
+                  <connection refLocalId="115" />
+                </connectionPointIn>
+              </condition>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">_retVal=_et.OK_NSTEP</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                    <attribute guid="8294df19-5962-4dee-a874-1051dabb0e3e">0</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </transition>
+            <selectionConvergence localId="45">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="39" formalParameter="sfc" />
+              </connectionPointIn>
+              <connectionPointIn>
+                <connection refLocalId="116" formalParameter="sfc" />
+              </connectionPointIn>
+              <connectionPointOut />
+            </selectionConvergence>
+            <step localId="46" name="M931ZInit">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="45" />
+              </connectionPointIn>
+              <connectionPointOut formalParameter="sfc" />
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">M931ZInit</attribute>
+                    <attribute guid="7d894980-aeea-405c-a0f6-e2b26429c58f">release unlocker</attribute>
+                    <attribute guid="6844a48e-46c2-4cc8-a185-a478f3b99cc0">FALSE</attribute>
+                    <attribute guid="700a583f-b4d4-43e4-8c14-629c7cd3bec8">_aM931ZInit_active</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </step>
+            <inVariable localId="47">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>_retVal=_et.OK_NSTEP</expression>
+            </inVariable>
+            <transition localId="48">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="46" formalParameter="sfc" />
+              </connectionPointIn>
+              <condition>
+                <connectionPointIn>
+                  <connection refLocalId="47" />
+                </connectionPointIn>
+              </condition>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">_retVal=_et.OK_NSTEP</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                    <attribute guid="8294df19-5962-4dee-a874-1051dabb0e3e">0</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </transition>
+            <step localId="49" name="M930ZInit">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="48" />
+              </connectionPointIn>
+              <connectionPointOut formalParameter="sfc" />
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">M930ZInit</attribute>
+                    <attribute guid="7d894980-aeea-405c-a0f6-e2b26429c58f">
+										lifter init
+(downward)
+									</attribute>
+                    <attribute guid="6844a48e-46c2-4cc8-a185-a478f3b99cc0">FALSE</attribute>
+                    <attribute guid="700a583f-b4d4-43e4-8c14-629c7cd3bec8">_aM930ZInit_active</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </step>
+            <inVariable localId="50">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>_retVal=_et.OK_NSTEP</expression>
+            </inVariable>
+            <transition localId="51">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="49" formalParameter="sfc" />
+              </connectionPointIn>
+              <condition>
+                <connectionPointIn>
+                  <connection refLocalId="50" />
+                </connectionPointIn>
+              </condition>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">_retVal=_et.OK_NSTEP</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                    <attribute guid="8294df19-5962-4dee-a874-1051dabb0e3e">0</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </transition>
+            <step localId="52" name="Act_MOVE_MIDDLE">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="51" />
+              </connectionPointIn>
+              <connectionPointOut formalParameter="sfc" />
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">Act_MOVE_MIDDLE</attribute>
+                    <attribute guid="7d894980-aeea-405c-a0f6-e2b26429c58f">SFC</attribute>
+                    <attribute guid="6844a48e-46c2-4cc8-a185-a478f3b99cc0">FALSE</attribute>
+                    <attribute guid="700a583f-b4d4-43e4-8c14-629c7cd3bec8">_aAct_MOVE_MIDDLE_Action</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </step>
+            <inVariable localId="53">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>_retVal=_et.OK</expression>
+            </inVariable>
+            <transition localId="54">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="52" formalParameter="sfc" />
+              </connectionPointIn>
+              <condition>
+                <connectionPointIn>
+                  <connection refLocalId="53" />
+                </connectionPointIn>
+              </condition>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">_retVal=_et.OK</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                    <attribute guid="8294df19-5962-4dee-a874-1051dabb0e3e">0</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </transition>
+            <step localId="55" name="Servo01_Setup">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="54" />
+              </connectionPointIn>
+              <connectionPointOut formalParameter="sfc" />
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">Servo01_Setup</attribute>
+                    <attribute guid="7d894980-aeea-405c-a0f6-e2b26429c58f">
+										setup
+turn unit
+									</attribute>
+                    <attribute guid="6844a48e-46c2-4cc8-a185-a478f3b99cc0">FALSE</attribute>
+                    <attribute guid="700a583f-b4d4-43e4-8c14-629c7cd3bec8">_aServo01_Setup_Action</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </step>
+            <inVariable localId="56">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>TRUE</expression>
+            </inVariable>
+            <transition localId="57">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="55" formalParameter="sfc" />
+              </connectionPointIn>
+              <condition>
+                <connectionPointIn>
+                  <connection refLocalId="56" />
+                </connectionPointIn>
+              </condition>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">TRUE</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                    <attribute guid="8294df19-5962-4dee-a874-1051dabb0e3e">0</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </transition>
+            <step localId="58" name="Servo01_Home">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="57" />
+              </connectionPointIn>
+              <connectionPointOut formalParameter="sfc" />
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">Servo01_Home</attribute>
+                    <attribute guid="7d894980-aeea-405c-a0f6-e2b26429c58f">
+										turn unit
+goto Zero Pos
+									</attribute>
+                    <attribute guid="6844a48e-46c2-4cc8-a185-a478f3b99cc0">FALSE</attribute>
+                    <attribute guid="700a583f-b4d4-43e4-8c14-629c7cd3bec8">_aServo01_Home_Action</attribute>
+                    <attribute guid="a6b08bd8-b696-47e3-9cbf-7408b61c9ff8">_aServo01_Home_entry</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </step>
+            <inVariable localId="59">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>_retVal=_et.OK</expression>
+            </inVariable>
+            <transition localId="60">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="58" formalParameter="sfc" />
+              </connectionPointIn>
+              <condition>
+                <connectionPointIn>
+                  <connection refLocalId="59" />
+                </connectionPointIn>
+              </condition>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">_retVal=_et.OK</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                    <attribute guid="8294df19-5962-4dee-a874-1051dabb0e3e">0</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </transition>
+            <step localId="61" name="CheckGripper1">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="60" />
+              </connectionPointIn>
+              <connectionPointOut formalParameter="sfc" />
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">CheckGripper1</attribute>
+                    <attribute guid="6844a48e-46c2-4cc8-a185-a478f3b99cc0">FALSE</attribute>
+                    <attribute guid="700a583f-b4d4-43e4-8c14-629c7cd3bec8">_aCheckGripper1_active</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </step>
+            <selectionDivergence localId="62">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="61" />
+              </connectionPointIn>
+              <connectionPointOut formalParameter="sfc" />
+              <connectionPointOut formalParameter="sfc" />
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="23bdaa98-72ec-41f7-817b-9dede5697086">FALSE</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </selectionDivergence>
+            <inVariable localId="63">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>_retVal=_et.OK</expression>
+            </inVariable>
+            <transition localId="64">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="62" formalParameter="sfc" />
+              </connectionPointIn>
+              <condition>
+                <connectionPointIn>
+                  <connection refLocalId="63" />
+                </connectionPointIn>
+              </condition>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">_retVal=_et.OK</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                    <attribute guid="8294df19-5962-4dee-a874-1051dabb0e3e">0</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </transition>
+            <inVariable localId="65">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>TRUE</expression>
+            </inVariable>
+            <transition localId="66">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="62" formalParameter="sfc" />
+              </connectionPointIn>
+              <condition>
+                <connectionPointIn>
+                  <connection refLocalId="65" />
+                </connectionPointIn>
+              </condition>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">TRUE</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                    <attribute guid="8294df19-5962-4dee-a874-1051dabb0e3e">0</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </transition>
+            <step localId="67" name="M140ZInit1">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="66" />
+              </connectionPointIn>
+              <connectionPointOut formalParameter="sfc" />
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">M140ZInit1</attribute>
+                    <attribute guid="7d894980-aeea-405c-a0f6-e2b26429c58f">open gripper</attribute>
+                    <attribute guid="6844a48e-46c2-4cc8-a185-a478f3b99cc0">FALSE</attribute>
+                    <attribute guid="700a583f-b4d4-43e4-8c14-629c7cd3bec8">_aM140ZInit1_active</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </step>
+            <inVariable localId="68">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>_retVal=_et.OK_NSTEP</expression>
+            </inVariable>
+            <transition localId="69">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="67" formalParameter="sfc" />
+              </connectionPointIn>
+              <condition>
+                <connectionPointIn>
+                  <connection refLocalId="68" />
+                </connectionPointIn>
+              </condition>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">_retVal=_et.OK_NSTEP</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                    <attribute guid="8294df19-5962-4dee-a874-1051dabb0e3e">0</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </transition>
+            <selectionConvergence localId="70">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="64" formalParameter="sfc" />
+              </connectionPointIn>
+              <connectionPointIn>
+                <connection refLocalId="69" formalParameter="sfc" />
+              </connectionPointIn>
+              <connectionPointOut />
+            </selectionConvergence>
+            <step localId="71" name="CheckNoHomePosWPC_01">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="70" />
+              </connectionPointIn>
+              <connectionPointOut formalParameter="sfc" />
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">CheckNoHomePosWPC_01</attribute>
+                    <attribute guid="7d894980-aeea-405c-a0f6-e2b26429c58f">Dialog</attribute>
+                    <attribute guid="6844a48e-46c2-4cc8-a185-a478f3b99cc0">FALSE</attribute>
+                    <attribute guid="700a583f-b4d4-43e4-8c14-629c7cd3bec8">_aCheckNoHomePosWPC_01_active</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </step>
+            <selectionDivergence localId="72">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="71" />
+              </connectionPointIn>
+              <connectionPointOut formalParameter="sfc" />
+              <connectionPointOut formalParameter="sfc" />
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="23bdaa98-72ec-41f7-817b-9dede5697086">FALSE</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </selectionDivergence>
+            <inVariable localId="73">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>_retVal=_et.OK</expression>
+            </inVariable>
+            <transition localId="74">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="72" formalParameter="sfc" />
+              </connectionPointIn>
+              <condition>
+                <connectionPointIn>
+                  <connection refLocalId="73" />
+                </connectionPointIn>
+              </condition>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">_retVal=_et.OK</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                    <attribute guid="8294df19-5962-4dee-a874-1051dabb0e3e">0</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </transition>
+            <inVariable localId="75">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>TRUE</expression>
+            </inVariable>
+            <transition localId="76">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="72" formalParameter="sfc" />
+              </connectionPointIn>
+              <condition>
+                <connectionPointIn>
+                  <connection refLocalId="75" />
+                </connectionPointIn>
+              </condition>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">TRUE</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                    <attribute guid="8294df19-5962-4dee-a874-1051dabb0e3e">0</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </transition>
+            <step localId="77" name="MsgNoHomePosWPC_01">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="76" />
+              </connectionPointIn>
+              <connectionPointOut formalParameter="sfc" />
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">MsgNoHomePosWPC_01</attribute>
+                    <attribute guid="7d894980-aeea-405c-a0f6-e2b26429c58f">Dialog</attribute>
+                    <attribute guid="6844a48e-46c2-4cc8-a185-a478f3b99cc0">FALSE</attribute>
+                    <attribute guid="700a583f-b4d4-43e4-8c14-629c7cd3bec8">_aMsgNoHomePosWPC_01_active</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </step>
+            <inVariable localId="78">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>_retVal=_et.NOK</expression>
+            </inVariable>
+            <transition localId="79">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="77" formalParameter="sfc" />
+              </connectionPointIn>
+              <condition>
+                <connectionPointIn>
+                  <connection refLocalId="78" />
+                </connectionPointIn>
+              </condition>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">_retVal=_et.NOK</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                    <attribute guid="8294df19-5962-4dee-a874-1051dabb0e3e">0</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </transition>
+            <jumpStep localId="80" targetName="JI_UnlockDoor">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="79" />
+              </connectionPointIn>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">JI_UnlockDoor</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </jumpStep>
+            <selectionConvergence localId="81">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="74" formalParameter="sfc" />
+              </connectionPointIn>
+              <connectionPointIn>
+                <connection refLocalId="80" formalParameter="sfc" />
+              </connectionPointIn>
+              <connectionPointOut />
+            </selectionConvergence>
+            <step localId="82" name="CheckHomePosition">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="81" />
+              </connectionPointIn>
+              <connectionPointOut formalParameter="sfc" />
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">CheckHomePosition</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="6844a48e-46c2-4cc8-a185-a478f3b99cc0">FALSE</attribute>
+                    <attribute guid="700a583f-b4d4-43e4-8c14-629c7cd3bec8">_aCheckHomePosition_active</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </step>
+            <selectionDivergence localId="83">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="82" />
+              </connectionPointIn>
+              <connectionPointOut formalParameter="sfc" />
+              <connectionPointOut formalParameter="sfc" />
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">Branch0</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="23bdaa98-72ec-41f7-817b-9dede5697086">FALSE</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </selectionDivergence>
+            <inVariable localId="84">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>_retVal=_et.HOME_POS</expression>
+            </inVariable>
+            <transition localId="85">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="83" formalParameter="sfc" />
+              </connectionPointIn>
+              <condition>
+                <connectionPointIn>
+                  <connection refLocalId="84" />
+                </connectionPointIn>
+              </condition>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">_retVal=_et.HOME_POS</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                    <attribute guid="8294df19-5962-4dee-a874-1051dabb0e3e">0</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </transition>
+            <step localId="86" name="JmpSetResultOk">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="85" />
+              </connectionPointIn>
+              <connectionPointOut formalParameter="sfc" />
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">JmpSetResultOk</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="6844a48e-46c2-4cc8-a185-a478f3b99cc0">FALSE</attribute>
+                    <attribute guid="700a583f-b4d4-43e4-8c14-629c7cd3bec8">_aJmpSetResultOk_active</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </step>
+            <inVariable localId="87">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>TRUE</expression>
+            </inVariable>
+            <transition localId="88">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="86" formalParameter="sfc" />
+              </connectionPointIn>
+              <condition>
+                <connectionPointIn>
+                  <connection refLocalId="87" />
+                </connectionPointIn>
+              </condition>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">TRUE</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                    <attribute guid="8294df19-5962-4dee-a874-1051dabb0e3e">0</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </transition>
+            <inVariable localId="89">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>_retVal=_et.NO_HOME_POS</expression>
+            </inVariable>
+            <transition localId="90">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="83" formalParameter="sfc" />
+              </connectionPointIn>
+              <condition>
+                <connectionPointIn>
+                  <connection refLocalId="89" />
+                </connectionPointIn>
+              </condition>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">_retVal=_et.NO_HOME_POS</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                    <attribute guid="8294df19-5962-4dee-a874-1051dabb0e3e">0</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </transition>
+            <step localId="91" name="MsgShowDialog">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="90" />
+              </connectionPointIn>
+              <connectionPointOut formalParameter="sfc" />
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">MsgShowDialog</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="6844a48e-46c2-4cc8-a185-a478f3b99cc0">FALSE</attribute>
+                    <attribute guid="700a583f-b4d4-43e4-8c14-629c7cd3bec8">_aMsgShowDialog_active</attribute>
+                    <attribute guid="a6b08bd8-b696-47e3-9cbf-7408b61c9ff8">_aMsgShowDialog_entry</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </step>
+            <selectionDivergence localId="92">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="91" />
+              </connectionPointIn>
+              <connectionPointOut formalParameter="sfc" />
+              <connectionPointOut formalParameter="sfc" />
+              <connectionPointOut formalParameter="sfc" />
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="23bdaa98-72ec-41f7-817b-9dede5697086">FALSE</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </selectionDivergence>
+            <inVariable localId="93">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>_retVal=_et.USERDEF1</expression>
+            </inVariable>
+            <transition localId="94">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="92" formalParameter="sfc" />
+              </connectionPointIn>
+              <condition>
+                <connectionPointIn>
+                  <connection refLocalId="93" />
+                </connectionPointIn>
+              </condition>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">_retVal=_et.USERDEF1</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                    <attribute guid="8294df19-5962-4dee-a874-1051dabb0e3e">0</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </transition>
+            <inVariable localId="95">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>_retVal=_et.USERDEF2</expression>
+            </inVariable>
+            <transition localId="96">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="92" formalParameter="sfc" />
+              </connectionPointIn>
+              <condition>
+                <connectionPointIn>
+                  <connection refLocalId="95" />
+                </connectionPointIn>
+              </condition>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">_retVal=_et.USERDEF2</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                    <attribute guid="8294df19-5962-4dee-a874-1051dabb0e3e">0</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </transition>
+            <step localId="97" name="OpenPouMonitor">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="96" />
+              </connectionPointIn>
+              <connectionPointOut formalParameter="sfc" />
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">OpenPouMonitor</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="6844a48e-46c2-4cc8-a185-a478f3b99cc0">FALSE</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                    <attribute guid="700a583f-b4d4-43e4-8c14-629c7cd3bec8">_aOpenPouMonitor_active</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </step>
+            <inVariable localId="98">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>_retVal=_et.OK</expression>
+            </inVariable>
+            <transition localId="99">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="97" formalParameter="sfc" />
+              </connectionPointIn>
+              <condition>
+                <connectionPointIn>
+                  <connection refLocalId="98" />
+                </connectionPointIn>
+              </condition>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">_retVal=_et.OK</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                    <attribute guid="8294df19-5962-4dee-a874-1051dabb0e3e">0</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </transition>
+            <jumpStep localId="100" targetName="JmpCheckHomePosition">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="99" />
+              </connectionPointIn>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">JmpCheckHomePosition</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </jumpStep>
+            <inVariable localId="101">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>_retVal=_et.JUMP1</expression>
+            </inVariable>
+            <transition localId="102">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="92" formalParameter="sfc" />
+              </connectionPointIn>
+              <condition>
+                <connectionPointIn>
+                  <connection refLocalId="101" />
+                </connectionPointIn>
+              </condition>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">_retVal=_et.JUMP1</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                    <attribute guid="8294df19-5962-4dee-a874-1051dabb0e3e">0</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </transition>
+            <jumpStep localId="103" targetName="JmpCheckHomePosition">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="102" />
+              </connectionPointIn>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">JmpCheckHomePosition</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </jumpStep>
+            <selectionConvergence localId="104">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="94" formalParameter="sfc" />
+              </connectionPointIn>
+              <connectionPointIn>
+                <connection refLocalId="100" formalParameter="sfc" />
+              </connectionPointIn>
+              <connectionPointIn>
+                <connection refLocalId="103" formalParameter="sfc" />
+              </connectionPointIn>
+              <connectionPointOut />
+            </selectionConvergence>
+            <step localId="105" name="OpenHomePosInfo">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="104" />
+              </connectionPointIn>
+              <connectionPointOut formalParameter="sfc" />
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">OpenHomePosInfo</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="6844a48e-46c2-4cc8-a185-a478f3b99cc0">FALSE</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                    <attribute guid="700a583f-b4d4-43e4-8c14-629c7cd3bec8">_aOpenHomePosInfo_active</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </step>
+            <inVariable localId="106">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>_retVal=_et.OK</expression>
+            </inVariable>
+            <transition localId="107">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="105" formalParameter="sfc" />
+              </connectionPointIn>
+              <condition>
+                <connectionPointIn>
+                  <connection refLocalId="106" />
+                </connectionPointIn>
+              </condition>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">_retVal=_et.OK</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                    <attribute guid="8294df19-5962-4dee-a874-1051dabb0e3e">0</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </transition>
+            <jumpStep localId="108" targetName="JmpCheckHomePosition">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="107" />
+              </connectionPointIn>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">JmpCheckHomePosition</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </jumpStep>
+            <selectionConvergence localId="109">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="88" formalParameter="sfc" />
+              </connectionPointIn>
+              <connectionPointIn>
+                <connection refLocalId="108" formalParameter="sfc" />
+              </connectionPointIn>
+              <connectionPointOut />
+            </selectionConvergence>
+            <step localId="110" name="SequenceEnd">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="109" />
+              </connectionPointIn>
+              <connectionPointOut formalParameter="sfc" />
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">SequenceEnd</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="6844a48e-46c2-4cc8-a185-a478f3b99cc0">FALSE</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                    <attribute guid="700a583f-b4d4-43e4-8c14-629c7cd3bec8">_aSequenceEnd_active</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </step>
+            <inVariable localId="111">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>_retVal=_et.WAIT</expression>
+            </inVariable>
+            <transition localId="112">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="110" formalParameter="sfc" />
+              </connectionPointIn>
+              <condition>
+                <connectionPointIn>
+                  <connection refLocalId="111" />
+                </connectionPointIn>
+              </condition>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">_retVal=_et.WAIT</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                    <attribute guid="bc882c11-1e91-4dd8-a6b8-2075724ed18b">0</attribute>
+                    <attribute guid="62e1754b-7629-4e63-9cec-10ae0c536f1f">FALSE</attribute>
+                    <attribute guid="8294df19-5962-4dee-a874-1051dabb0e3e">0</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </transition>
+            <jumpStep localId="113" targetName="JmpWaitForStart">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="112" />
+              </connectionPointIn>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/sfc/element" handleUnknown="implementation">
+                  <attributes xmlns="">
+                    <attribute guid="38391c6d-6d4a-42f8-8ee7-9f45e5adafa8">JmpWaitForStart</attribute>
+                    <attribute guid="01580b27-6378-448b-8ecb-0e4b795b58d6">FALSE</attribute>
+                  </attributes>
+                </data>
+              </addData>
+            </jumpStep>
+          </SFC>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/sfcsettings" handleUnknown="implementation">
+            <SFCSettings>
+              <LibTitle>IecSfc</LibTitle>
+              <LibCompany>System</LibCompany>
+              <LibVersion>4.4.0.0</LibVersion>
+              <LibNamespace>IecSfc</LibNamespace>
+              <CalcActiveTransOnly>true</CalcActiveTransOnly>
+              <UseDefaults>false</UseDefaults>
+              <Flags>
+                <EnableLimit Declare="true" Use="false" />
+                <Init Declare="false" Use="true" />
+                <Reset Declare="false" Use="true" />
+                <QuitError Declare="true" Use="false" />
+                <Pause Declare="false" Use="true" />
+                <Error Declare="true" Use="false" />
+                <Trans Declare="true" Use="false" />
+                <ErrorStep Declare="true" Use="false" />
+                <ErrorPOU Declare="true" Use="false" />
+                <CurrentStep Declare="false" Use="true" />
+                <Tip Declare="true" Use="false" />
+                <TipMode Declare="true" Use="false" />
+                <MaxFlags Declare="true" Use="false" />
+                <SFCErrorAnalyzation Declare="true" Use="false" />
+                <SFCErrorAnalyzationTable Declare="true" Use="false" />
+                <CurrentSteps Declare="true" Use="false" />
+                <MetaSteps Declare="true" Use="false" />
+              </Flags>
+            </SFCSettings>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>0ffe7dc1-ccad-4902-a511-5990cf0227cc</ObjectId>
+          </data>
+        </addData>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure>
+        <Folder Name="Application">
+          <Folder Name="Virtual Cells">
+            <Folder Name="Station01CheckAngle">
+              <Folder Name="pStation01CheckAngle">
+                <Folder Name="Station01CheckAngleCfg">
+                  <Folder Name="POUsStation01CheckAngleCfg">
+                    <Folder Name="Home">
+                      <Object Name="Station01CheckAngleHomePositionSubCfg" ObjectId="0ffe7dc1-ccad-4902-a511-5990cf0227cc">
+                        <Object Name="_aInit_active" ObjectId="b7a8349c-fb07-486e-9fb6-bb46464fed3c" />
+                        <Object Name="_aJmpWaitForStart_active" ObjectId="ba909c32-83e4-4714-a7da-a5bb3546689b" />
+                        <Object Name="_aInsertHomePosSteps_active" ObjectId="4fb0dfb2-1c98-4fbe-891f-c0d96fcfaf2a" />
+                        <Object Name="_aCheck_NoType_active" ObjectId="b00cfe59-5692-43d8-ad46-7b3ef923b0c3" />
+                        <Object Name="_aMsg_NoType_active" ObjectId="f15c7679-1612-4f4b-98b4-27291e674e7e" />
+                        <Object Name="_aJI_UnlockDoor_active" ObjectId="00ea6e67-2e18-4d7f-a45a-7f196fde0ea3" />
+                        <Object Name="_aSet_ManualMode_active" ObjectId="4c73cac8-8bef-40c0-84a0-bffdf24db097" />
+                        <Object Name="_aCheckGripper_active" ObjectId="3c6034df-2b1f-474d-af0f-9896374c8b42" />
+                        <Object Name="_aM140ZInit_active" ObjectId="c5207faa-7b22-45c5-86c7-e2b58bdea588" />
+                        <Object Name="_aM931ZInit_active" ObjectId="acdb2f0e-3506-4895-adb6-6be5e688d6bd" />
+                        <Object Name="_aM930ZInit_active" ObjectId="c44feefe-b868-45b4-984e-adb59ba86676" />
+                        <Object Name="_aAct_MOVE_MIDDLE_Action" ObjectId="1c76d3aa-b316-4129-9cc8-4e7219df9dd2" />
+                        <Object Name="_aServo01_Setup_Action" ObjectId="e9e2fb76-43e9-43fb-b557-e0df4f10b0fa" />
+                        <Object Name="_aServo01_Home_Action" ObjectId="cee544b6-a2ee-47e2-8410-433c2af9956d" />
+                        <Object Name="_aCheckGripper1_active" ObjectId="dfcce80a-84b5-4464-a757-3d09c1ed6a9a" />
+                        <Object Name="_aM140ZInit1_active" ObjectId="d60d2271-faf6-4b18-a3cd-9691e366c07f" />
+                        <Object Name="_aCheckNoHomePosWPC_01_active" ObjectId="f569881d-b4e1-4a97-8156-5c0e47a2fc57" />
+                        <Object Name="_aMsgNoHomePosWPC_01_active" ObjectId="4c9c5068-0b60-41d2-9d54-e5dfb2fbcd48" />
+                        <Object Name="_aCheckHomePosition_active" ObjectId="0f3d3da8-453a-47fb-bcb7-f9c9b433395b" />
+                        <Object Name="_aJmpSetResultOk_active" ObjectId="3a1fed06-d591-4704-a36d-db942e5e7147" />
+                        <Object Name="_aMsgShowDialog_active" ObjectId="3f4554ac-bd34-4b49-b145-62a23b3a878f" />
+                        <Object Name="_aMsgShowDialog_entry" ObjectId="fc0e1829-a895-4029-9416-58a4891f5114" />
+                        <Object Name="_aOpenPouMonitor_active" ObjectId="0643545e-2533-4a8b-8b68-a09361ae0d64" />
+                        <Object Name="_aOpenHomePosInfo_active" ObjectId="9e79d949-a7ae-4ed8-9668-c18137df51b9" />
+                        <Object Name="_aSequenceEnd_active" ObjectId="0e4450f4-fb16-4d95-b5ec-142e7e7ccbe8" />
+                        <Object Name="_aServo01_Home_entry" ObjectId="32b8140d-4253-472b-9a62-40fe0c2f52a0" />
+                        <Object Name="_aM141ZInit_active" ObjectId="7643923e-1703-462d-b220-84b1707b4b61" />
+                      </Object>
+                    </Folder>
+                  </Folder>
+                </Folder>
+              </Folder>
+            </Folder>
+          </Folder>
+        </Folder>
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>
